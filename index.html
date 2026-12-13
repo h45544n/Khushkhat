@@ -713,6 +713,47 @@ details[open]>summary::after{transform:rotate(45deg)}
 
 .foot-links{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;margin:4px 0 8px}
 .foot-links a{color:inherit;opacity:.8;font-size:14px;text-decoration:none}.foot-links a:hover{opacity:1;text-decoration:underline}
+
+.cwrap{position:relative}
+#tInline{position:absolute;z-index:6;margin:0;box-sizing:border-box;resize:none;overflow:hidden;white-space:pre;background:rgba(12,10,24,.38);border:2px dashed rgba(255,255,255,.9);border-radius:6px;outline:2px solid rgba(0,0,0,.35);outline-offset:0;caret-color:#fff;transform-origin:center center;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+#tInline[hidden]{display:none}
+
+#tipRing{position:fixed;z-index:9998;border-radius:12px;box-shadow:0 0 0 3px #7a5bb5,0 0 0 9999px rgba(20,12,36,.45);pointer-events:none;transition:all .25s ease}
+#tipBox{position:fixed;z-index:9999;background:#fff;color:#1d1a24;border-radius:14px;padding:14px 16px 12px;box-shadow:0 20px 50px -12px rgba(20,10,40,.5);font:14px/1.5 "Roboto",sans-serif}
+#tipBox b{display:block;font-size:16px;margin:2px 0 0}
+#tipBox .tip-u{display:block;font:15px/1.9 "Noto Naskh Arabic",serif;color:#6b4ea3;text-align:right}
+#tipBox p{margin:2px 0 10px;color:#4a4553}
+#tipBox .tip-n{font-size:12px;color:#8a8494;font-weight:500}
+#tipBox .tip-b{display:flex;align-items:center;gap:8px}#tipBox .tip-b span{flex:1}
+#tipBox button{font:500 13px "Roboto",sans-serif;border-radius:999px;padding:7px 14px;cursor:pointer;border:1px solid #e3deea;background:#fff;color:#1d1a24}
+#tipBox .tip-skip{border:0;padding:7px 4px;color:#8a8494;background:none}
+#tipBox .tip-next{background:#3a2a52;border-color:#3a2a52;color:#fff!important}
+#tipBox .tip-next:hover{background:#6b4ea3;border-color:#6b4ea3}
+#tipBox [hidden]{display:none}
+.tip-arrow{position:absolute;width:14px;height:14px;background:#fff;transform:rotate(45deg)}
+.tip-arrow.up{top:-7px}.tip-arrow.down{bottom:-7px}.tip-arrow.none{display:none}
+#tipHelp{position:fixed;right:18px;bottom:18px;z-index:900;width:42px;height:42px;border-radius:50%;border:0;background:#3a2a52;color:#fff;font:700 18px "Roboto",sans-serif;cursor:pointer;box-shadow:0 10px 24px -8px rgba(40,20,80,.6)}
+#tipHelp:hover{background:#6b4ea3}#tipHelp[hidden]{display:none}
+
+body:has(#tipBox:not([hidden])) #tipHelp{display:none}
+
+.gsep{width:1px;align-self:stretch;margin:6px 4px;background:var(--line)}
+.ic:disabled{opacity:.35;cursor:default}
+.btn.danger-soft{margin-top:10px;width:100%;justify-content:center;color:#c0392b!important;border-color:rgba(192,57,43,.35)!important;background:rgba(192,57,43,.06)!important;display:flex;gap:8px;align-items:center}
+.btn.danger-soft:hover{background:rgba(192,57,43,.12)!important}
+.kbtoggle{display:flex;align-items:center;gap:8px;width:100%;margin:8px 0 0;padding:9px 12px;border:1px dashed var(--pri);border-radius:12px;background:var(--pri2);color:var(--pri)!important;font:600 13.5px "Roboto",sans-serif;cursor:pointer}
+.kbtoggle small{margin-left:auto;font:400 14px "Noto Naskh Arabic",serif;opacity:.85}
+.kbtoggle.on{border-style:solid;background:var(--pri);color:#fff!important}
+.kb.mini{margin:8px 0 4px;padding:8px 6px;border:1px solid var(--line);border-radius:12px;background:var(--surface2)}
+.kb.mini .row{gap:3px;margin-bottom:4px}
+.kb.mini .k{min-height:36px;padding:0;min-width:0;flex:1 1 0;border-radius:7px}
+.kb.mini .k b{font-size:16px;line-height:1.2}
+.kb.mini .k small{font-size:9px}
+.kb.mini .k.w{flex-grow:1.6}.kb.mini .k.sp2{flex-grow:4}
+.kb.mini .row.marks .k{min-height:30px}
+.kb.mini .hint{font-size:11.5px;margin-top:2px}
+
+.kb.mini{direction:ltr}.kb.mini .hint{text-transform:none;letter-spacing:normal;font-weight:400}
 </style>
 </head>
 <body>
@@ -869,11 +910,11 @@ details[open]>summary::after{transform:rotate(45deg)}
   <div class="grp2"><button id="tAddText"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V4h16v3"/><path d="M12 4v16"/><path d="M9 20h6"/></svg>Text</button>
   <label class="btn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>Photo<input type="file" id="tAddImg" accept="image/*" hidden></label>
   <select id="tAddShape" aria-label="Add a shape"><option value="">+ Shape…</option><option value="rect">Title bar</option><option value="pill">Pill label</option><option value="slant">Slanted strip</option><option value="brush">Brush stroke</option><option value="arrow">Curved arrow</option><option value="burst">Burst badge</option><option value="circle">Circle / halo</option><option value="torn">Torn paper</option><option value="line">Divider line</option><option value="hazard">Hazard tape</option><option value="peaks">Mountain range</option><option value="clouds">Clouds</option><option value="sparkle">Sparkle</option><option value="scribble">Hand underline</option><option value="curl">Curly arrow</option><option value="marks">Comic marks</option><option value="card">Card</option><option value="glow">Soft glow</option><option value="slot">Empty photo slot</option></select></div>
-  <div class="grp2"><button id="tDup" class="ic" title="Duplicate" aria-label="Duplicate layer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg></button><button id="tUp" class="ic" title="Bring forward" aria-label="Bring forward"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button><button id="tDown" class="ic" title="Send backward" aria-label="Send backward"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></button><button id="tDel" class="ic danger" title="Delete" aria-label="Delete layer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m6 6 1 14h10l1-14"/></svg></button></div>
+  <div class="grp2"><button id="tUndo" class="ic" title="Undo (Ctrl+Z)" aria-label="Undo" disabled><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button><button id="tRedo" class="ic" title="Redo (Ctrl+Y)" aria-label="Redo" disabled><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg></button><span class="gsep" aria-hidden="true"></span><button id="tDup" class="ic" title="Duplicate" aria-label="Duplicate layer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg></button><button id="tUp" class="ic" title="Bring forward" aria-label="Bring forward"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button><button id="tDown" class="ic" title="Send backward" aria-label="Send backward"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></button><button id="tDel" class="ic danger" title="Delete" aria-label="Delete layer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m6 6 1 14h10l1-14"/></svg></button></div>
   <span class="sp"></span><select id="tSize" aria-label="Canvas size"></select><button id="tExport" class="on"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Export &amp; share</button>
  </div>
  <div class="work"><div class="cwrap"><canvas id="tc" width="1280" height="720" tabindex="0" aria-label="Thumbnail canvas. Drag text to move it; arrow keys nudge, Delete removes."></canvas></div></div>
- <p class="stat hint2">Drag anything on the canvas to move it · arrow keys nudge · it snaps to the centre line.</p>
+ <p class="stat hint2"><b>Double-click any text to type right on the canvas</b> (or edit it in the side panel) · drag to move · arrow keys nudge · it snaps to the centre line.</p>
  <div class="sechead"><h2 class="h2">Templates</h2><span class="stat">Click one to start · your photos carry over</span></div>
  <div class="tpls" id="tpls"></div>
 <section class="guide" data-g="thumb" aria-label="Help">
@@ -917,6 +958,8 @@ details[open]>summary::after{transform:rotate(45deg)}
   <h2 class="h2">Text layer</h2>
   <label class="chk inl"><input type="checkbox" id="tUrdu" checked> Urdu phonetic keys</label>
   <textarea data-p="text" id="tText" rows="2" dir="rtl" lang="ur" aria-label="Layer text"></textarea>
+     <button type="button" id="tKbBtn" class="kbtoggle" aria-expanded="false" aria-controls="tKb"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg><span>Urdu keyboard</span><small>اردو کی بورڈ</small></button>
+     <div class="kb mini" id="tKb" hidden></div>
   <div class="two"><label>Font<select data-p="font" id="tFont"></select></label><label>Size<input type="range" data-p="size" min="30" max="340"></label></div>
   <div class="row3"><label class="chk"><input type="checkbox" data-p="bold"> Bold</label><label>Line gap<input type="range" data-p="lh" min="1" max="2.4" step=".05"></label><label>Tilt<input type="range" data-p="rot" min="-90" max="90"></label></div>
   <div class="row3"><label>Align<select data-p="align"><option value="center">Centre</option><option value="left">Left</option><option value="right">Right</option></select></label><label>Letter spacing<input type="range" data-p="ls" min="0" max="40"></label><label>Opacity<input type="range" data-p="op" min="5" max="100"></label></div>
@@ -940,6 +983,7 @@ details[open]>summary::after{transform:rotate(45deg)}
  <label>Scene<select data-b="scene"><option value="none">None (colour below)</option><option value="mosque">Mosque at night</option><option value="greendome">Green dome &amp; clouds</option><option value="mountains">Mountains</option><option value="showroom">Showroom</option><option value="studio">Studio glow</option><option value="panels">Colour panels</option><option value="storm">Stormy sky &amp; tree</option><option value="parchment">Old parchment</option><option value="goldsplit">Gold &amp; torn paper</option><option value="coral">Coral roses</option><option value="bluelines">Blue lines</option><option value="dusk">Hazy sunset</option><option value="embers">Smoke &amp; embers</option><option value="mustard">Mustard grunge</option><option value="firewall">Brick wall on fire</option><option value="concrete">Dark concrete</option><option value="redposter">Red poster grid</option><option value="smoke">Blue smoke</option><option value="spotlight">Dark spotlight</option><option value="grid">Retro red grid</option><option value="fognight">Foggy night</option><option value="bluedusk">Blue dusk</option></select></label>
  <div class="sw" id="tGrads" style="margin-top:10px"></div>
  <div class="two"><label>Solid colour<input type="color" data-b="color"></label><label class="btn">Background photo<input type="file" id="tBgImg" accept="image/*" hidden></label></div>
+ <button type="button" id="tBgDel" class="btn danger-soft" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m6 6 1 14h10l1-14"/></svg>Remove background photo</button>
  <div class="two"><label>Darken photo<input type="range" data-b="dark" min="0" max="85"></label><label>Blur photo<input type="range" data-b="blur" min="0" max="20"></label></div>
  <div class="two"><label>Pattern<select data-b="pattern"><option value="none">None</option><option value="girih">Islamic star (girih)</option><option value="rays">Sun rays</option><option value="dots">Halftone dots</option><option value="lines">Diagonal lines</option><option value="hex">Hexagons</option></select></label><label>Pattern strength<input type="range" data-b="patOp" min="4" max="45"></label></div>
  <div class="two"><label>Frame<select data-b="frame"><option value="none">None</option><option value="line">Double line</option><option value="ornate">Ornate corners</option><option value="arch">Mihrab arch</option></select></label><label>Frame colour<input type="color" data-b="frameCol"></label></div>
@@ -1732,32 +1776,51 @@ function drawImgL(c,l,mode){
  if(l.shadow){c.shadowColor='rgba(0,0,0,.55)';c.shadowBlur=34;c.shadowOffsetX=0;c.shadowOffsetY=14}else c.shadowColor='transparent';
  c.filter=l.gray?'grayscale(1) contrast(1.12)':'none';c.drawImage(l.img,-w/2,-h/2,w,h);c.filter='none';c.restore();
 }
+let ieL=null;
 function render(c,s,mode){
- useSize(s);c.clearRect(0,0,W,H);drawBg(c,s.bg);s.layers.forEach(l=>l.type==='img'?drawImgL(c,l,mode):l.type==='shape'?drawShape(c,l):drawText(c,l));
+ useSize(s);c.clearRect(0,0,W,H);drawBg(c,s.bg);s.layers.forEach(l=>l.type==='img'?drawImgL(c,l,mode):l.type==='shape'?drawShape(c,l):(l===ieL&&!mode)?null:drawText(c,l));
  if(mode)return;
  if(W===2560&&H===1440){c.save();c.fillStyle='rgba(0,0,0,.4)';c.fillRect(0,0,W,508);c.fillRect(0,931,W,H-931);c.setLineDash([18,12]);c.lineWidth=4;c.strokeStyle='#fff';c.strokeRect(507,508,1546,423);c.setLineDash([]);
   c.font='600 30px Roboto,sans-serif';c.fillStyle='rgba(255,255,255,.92)';c.textAlign='left';c.direction='ltr';c.fillText('Safe area · shows on every device',527,550);c.fillText('Computers show this full-width strip',30,490);c.fillText('TVs show the whole image',30,50);c.restore()}
  const l=s.layers[s.sel];
  if(s.sel===-1){c.save();c.setLineDash([16,10]);c.lineWidth=6;c.strokeStyle='rgba(255,255,255,.85)';c.strokeRect(6,6,W-12,H-12);c.restore()}
- if(l&&l._w){c.save();c.translate(l.x,l.y);c.rotate(l.rot*RAD);c.translate(l._ox||0,0);c.lineWidth=3;c.setLineDash([14,9]);c.strokeStyle='rgba(0,0,0,.6)';c.strokeRect(-l._w/2-1,-l._h/2-1,l._w+2,l._h+2);c.strokeStyle='#fff';c.lineDashOffset=11;c.strokeRect(-l._w/2,-l._h/2,l._w,l._h);c.restore()}
+ if(l&&l._w&&l!==ieL){c.save();c.translate(l.x,l.y);c.rotate(l.rot*RAD);c.translate(l._ox||0,0);c.lineWidth=3;c.setLineDash([14,9]);c.strokeStyle='rgba(0,0,0,.6)';c.strokeRect(-l._w/2-1,-l._h/2-1,l._w+2,l._h+2);c.strokeStyle='#fff';c.lineDashOffset=11;c.strokeRect(-l._w/2,-l._h/2,l._w,l._h);c.restore()}
  c.save();c.strokeStyle='#ff2d6f';c.lineWidth=2;if(gV){c.beginPath();c.moveTo(W/2,0);c.lineTo(W/2,H);c.stroke()}if(gH){c.beginPath();c.moveTo(0,H/2);c.lineTo(W,H/2);c.stroke()}c.restore();
 }
 function draw(){if(tc.width!==T.size[0]||tc.height!==T.size[1]){tc.width=T.size[0];tc.height=T.size[1]}render(tx,T,false)}
-function saveT(){clearTimeout(st);st=setTimeout(()=>{try{localStorage.setItem(KEYS[mode],JSON.stringify({size:T.size,ti:T.ti,caption:T.caption,bg:{...T.bg,img:null,type:T.bg.type==='img'?'grad':T.bg.type},layers:T.layers.map(({_w,_h,...o})=>o.type==='img'?{...o,img:null}:o)}))}catch(e){}},300)}
+function saveT(){clearTimeout(st);st=setTimeout(()=>{histCommit();try{localStorage.setItem(KEYS[mode],JSON.stringify({size:T.size,ti:T.ti,caption:T.caption,bg:{...T.bg,img:null,type:T.bg.type==='img'?'grad':T.bg.type},layers:T.layers.map(({_w,_h,...o})=>o.type==='img'?{...o,img:null}:o)}))}catch(e){}},300)}
 
 /* canvas interaction */
 const pt=e=>{useSize(T);const r=tc.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}};
 function hit(l,x,y){if(!l._w)return false;const a=-l.rot*RAD,o=l._ox||0,dx=x-(l.x+o*Math.cos(l.rot*RAD)),dy=y-(l.y+o*Math.sin(l.rot*RAD));return Math.abs(dx*Math.cos(a)-dy*Math.sin(a))<=l._w/2&&Math.abs(dx*Math.sin(a)+dy*Math.cos(a))<=l._h/2}
-tc.addEventListener('pointerdown',e=>{const p=pt(e);
- for(let i=T.layers.length-1;i>=0;i--)if(hit(T.layers[i],p.x,p.y)){T.sel=i;const l=T.layers[i];drag={dx:p.x-l.x,dy:p.y-l.y};tc.setPointerCapture(e.pointerId);tc.style.cursor='grabbing';syncPanel();draw();return}
+tc.addEventListener('pointerdown',e=>{if(ieL)closeInline();const p=pt(e);
+ for(let i=T.layers.length-1;i>=0;i--)if(hit(T.layers[i],p.x,p.y)){const was=T.sel===i;T.sel=i;const l=T.layers[i];drag={dx:p.x-l.x,dy:p.y-l.y,was,sx:e.clientX,sy:e.clientY};tc.setPointerCapture(e.pointerId);tc.style.cursor='grabbing';syncPanel();draw();return}
  T.sel=-1;syncPanel();draw()});
 tc.addEventListener('pointermove',e=>{if(!drag)return;const p=pt(e),l=cur();l.x=p.x-drag.dx;l.y=p.y-drag.dy;
  gV=Math.abs(l.x-W/2)<14;gH=Math.abs(l.y-H/2)<14;if(gV)l.x=W/2;if(gH)l.y=H/2;draw()});
-const endDrag=()=>{if(!drag)return;drag=null;gV=gH=false;tc.style.cursor='grab';draw();saveT()};
+const endDrag=e=>{if(!drag)return;const d=drag;drag=null;gV=gH=false;tc.style.cursor='grab';draw();saveT();
+ if(e&&e.type==='pointerup'&&d.was&&Math.hypot(e.clientX-d.sx,e.clientY-d.sy)<4&&cur()&&cur().type==='text')openInline()};
 tc.addEventListener('pointerup',endDrag);tc.addEventListener('pointercancel',endDrag);
-tc.addEventListener('keydown',e=>{const l=cur();if(!l)return;const s=e.shiftKey?10:2,m={ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,-s],ArrowDown:[0,s]}[e.key];
- if(m){e.preventDefault();l.x+=m[0];l.y+=m[1];draw();saveT()}else if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();$('tDel').click()}});
+tc.addEventListener('keydown',e=>{const l=cur();if(!l){if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();removeBgPhoto()}return}const s=e.shiftKey?10:2,m={ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,-s],ArrowDown:[0,s]}[e.key];
+ if(m){e.preventDefault();l.x+=m[0];l.y+=m[1];draw();saveT()}else if(e.key==='Enter'&&l.type==='text'){e.preventDefault();openInline()}else if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();$('tDel').click()}});
 
+
+/* type straight onto the canvas */
+const ie=document.createElement('textarea');ie.id='tInline';ie.rows=1;ie.spellcheck=false;ie.hidden=true;ie.setAttribute('aria-label','Edit this text on the canvas');tc.parentElement.append(ie);
+tc.addEventListener('dblclick',e=>{const l=cur();if(l&&l.type==='text')openInline()});
+function placeInline(){const l=ieL;if(!l)return;const f=FONTS[l.font]||FONTS[0],r=tc.getBoundingClientRect(),pr=tc.parentElement.getBoundingClientRect(),k=r.width/W;
+ const font=`${l.italic?'italic ':''}${+l.wt||(l.bold?700:400)} ${l.size}px ${f.s}`;tx.save();tx.font=font;const lines=String(ie.value||' ').split('\n');const mw=Math.max(l.size*1.2,...lines.map(t=>tx.measureText(t).width));tx.restore();
+ const pad=l.size*.32,w=(mw+pad*2)*k,h=(l.size*l.lh*lines.length+pad*.6)*k,ox=l._ox||0,cx=l.x+ox*Math.cos(l.rot*RAD),cy=l.y+ox*Math.sin(l.rot*RAD);
+ Object.assign(ie.style,{left:(r.left-pr.left+cx*k-w/2)+'px',top:(r.top-pr.top+cy*k-h/2)+'px',width:w+'px',height:h+'px',padding:`${pad*.3*k}px ${pad*k}px`,font:`${l.italic?'italic ':''}${+l.wt||(l.bold?700:400)} ${l.size*k}px ${f.s}`,lineHeight:String(l.lh),letterSpacing:((l.ls||0)*k)+'px',color:l.fill||'#fff',textAlign:l.align||'center',transform:`rotate(${l.rot}deg)`,direction:/[A-Za-z]/.test(ie.value)&&!/[؀-ۿ]/.test(ie.value)?'ltr':'rtl'})}
+function openInline(){const l=cur();if(!l||l.type!=='text')return;ieL=l;ie.value=l.text;ie.hidden=false;placeInline();draw();ie.focus();ie.select()}
+function closeInline(){if(!ieL)return;ieL=null;ie.hidden=true;draw();saveT();tc.focus({preventScroll:true})}
+ie.addEventListener('input',()=>{if(!ieL)return;ieL.text=ie.value;if(cur()===ieL)$('tText').value=ie.value;syncLayers();placeInline();saveT()});
+ie.addEventListener('beforeinput',e=>{if(!$('tUrdu').checked||e.inputType!=='insertText'||!e.data)return;const m=mapStr(e.data);if(m===e.data)return;
+ e.preventDefault();ie.setRangeText(m,ie.selectionStart,ie.selectionEnd,'end');ie.dispatchEvent(new Event('input'))});
+ie.addEventListener('keydown',e=>{if(e.key==='Escape'||(e.key==='Enter'&&(e.ctrlKey||e.metaKey))){e.preventDefault();closeInline()}e.stopPropagation()});
+ie.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==ie)closeInline()},0));
+$('tText').addEventListener('input',()=>{if(ieL&&cur()===ieL){ie.value=$('tText').value;placeInline()}});
+addEventListener('resize',()=>{if(ieL)placeInline()});
 /* panel */
 $('tFont').innerHTML=FONTS.map((f,i)=>`<option value="${i}">${f.n} · ${f.t}</option>`).join('');
 $('tFillSw').innerHTML=FILLS.map(c=>`<button data-f="${c}" style="background:${c}" aria-label="Fill ${c}"></button>`).join('');
@@ -1770,7 +1833,7 @@ function syncPanel(){const l=cur();syncLayers();$('pText').hidden=!l||l.type!=='
  $('tEditing').innerHTML=`<span class="ed-k">Editing</span><b>${what[0]}</b><small>${what[1]}</small>${l?'<span class="ed-tip">Click an empty spot on the canvas for background options</span>':'<span class="ed-tip">Click any text, photo or shape on the canvas to edit it</span>'}`;
  if(!l){syncBg();return}
  (l.type==='text'?$('pText'):l.type==='shape'?$('pShape'):$('pImg')).querySelectorAll('[data-p]').forEach(el=>{const v=l[el.dataset.p];if(el.type==='checkbox')el.checked=!!v;else el.value=v})}
-function syncBg(){document.querySelectorAll('[data-b]').forEach(el=>{const v=T.bg[el.dataset.b];if(el.type==='checkbox')el.checked=!!v;else el.value=v})}
+function syncBg(){document.querySelectorAll('[data-b]').forEach(el=>{const v=T.bg[el.dataset.b];if(el.type==='checkbox')el.checked=!!v;else el.value=v});const bd=$('tBgDel');if(bd)bd.hidden=!(T.bg.type==='img'&&T.bg.img)}
 document.querySelectorAll('[data-p]').forEach(el=>el.addEventListener('input',()=>{const l=cur();if(!l)return;const p=el.dataset.p;
  l[p]=el.type==='checkbox'?el.checked:(el.type==='range'||p==='font')?Number(el.value):el.value;if(p==='text'||p==='kind')syncLayers();draw();saveT()}));
 document.querySelectorAll('[data-b]').forEach(el=>el.addEventListener('input',()=>{const p=el.dataset.b;
@@ -1793,15 +1856,55 @@ $('tGrads').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 $('tText').addEventListener('beforeinput',e=>{if(!$('tUrdu').checked||e.inputType!=='insertText'||!e.data)return;const m=mapStr(e.data);if(m===e.data)return;
  e.preventDefault();const ta=e.target;ta.setRangeText(m,ta.selectionStart,ta.selectionEnd,'end');ta.dispatchEvent(new Event('input'))});
 const loadImg=(file,cb)=>{if(!file)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>cb(im);im.src=r.result};r.readAsDataURL(file)};
-$('tBgImg').addEventListener('change',e=>loadImg(e.target.files[0],im=>{T.bg.img=im;T.bg.type='img';draw();e.target.value=''}));
-$('tAddImg').addEventListener('change',e=>loadImg(e.target.files[0],im=>{T.layers.push({type:'img',img:im,w:Math.min(520,im.width),x:960,y:400,rot:0,shadow:true,outline:false});T.sel=T.layers.length-1;syncPanel();draw();e.target.value=''}));
+$('tBgImg').addEventListener('change',e=>loadImg(e.target.files[0],im=>{if(T.bg.type!=='img')T.bg.prevType=T.bg.type;T.bg.img=im;T.bg.type='img';syncBg();draw();saveT();e.target.value=''}));
+function removeBgPhoto(){if(T.bg.type!=='img')return false;T.bg.img=null;T.bg.type=T.bg.prevType&&T.bg.prevType!=='img'?T.bg.prevType:'grad';syncBg();draw();saveT();toast('Background photo removed');return true}
+$('tBgDel').onclick=removeBgPhoto;
+$('tAddImg').addEventListener('change',e=>loadImg(e.target.files[0],im=>{T.layers.push({type:'img',img:im,w:Math.min(520,im.width),x:960,y:400,rot:0,shadow:true,outline:false});T.sel=T.layers.length-1;syncPanel();draw();saveT();e.target.value=''}));
 $('tAddText').onclick=()=>{T.layers.push(TL({y:150,size:90}));T.sel=T.layers.length-1;syncPanel();draw();saveT();$('tText').focus();$('tText').select()};
 $('tDup').onclick=()=>{const l=cur();if(!l)return;T.layers.push({...l,x:l.x+30,y:l.y+30});T.sel=T.layers.length-1;syncPanel();draw();saveT()};
 const mv=d=>{const i=T.sel,j=i+d;if(!cur()||j<0||j>=T.layers.length)return;[T.layers[i],T.layers[j]]=[T.layers[j],T.layers[i]];T.sel=j;draw();saveT()};
 $('tUp').onclick=()=>mv(1);$('tDown').onclick=()=>mv(-1);
-$('tDel').onclick=()=>{if(!cur())return;T.layers.splice(T.sel,1);T.sel=Math.max(0,T.layers.length-1);syncPanel();draw();saveT()};
+$('tDel').onclick=()=>{if(!cur()){removeBgPhoto();return}T.layers.splice(T.sel,1);T.sel=Math.max(0,T.layers.length-1);syncPanel();draw();saveT()};
 $('tExport').onclick=async()=>{await document.fonts.ready;useSize(T);const c=document.createElement('canvas');c.width=W;c.height=H;render(c.getContext('2d'),T,'export');
  const sz=SIZES.find(z=>z[2]===W&&z[3]===H);showCanvas(c,`Your ${sz?sz[1]:'design'} (${W}×${H})`,`khushkhat-${mode}-${W}x${H}.png`,true)};
+
+/* undo / redo */
+const HIST={},IMGID=new WeakMap();let imgN=0;const imgId=im=>{if(!IMGID.has(im))IMGID.set(im,++imgN);return IMGID.get(im)};
+const hsnap=()=>({size:T.size.slice(),bg:{...T.bg},layers:T.layers.map(l=>({...l})),sel:T.sel,ti:T.ti,caption:T.caption});
+const hsig=x=>JSON.stringify({size:x.size,bg:{...x.bg,img:x.bg.img?imgId(x.bg.img):null},layers:x.layers.map(({_w,_h,_ox,img,...o})=>({...o,img:img?imgId(img):null})),caption:x.caption});
+function dhist(){return HIST[mode]||(HIST[mode]={u:[],r:[],last:hsnap()})}
+function updUndo(){const h=HIST[mode];$('tUndo').disabled=!h||!h.u.length;$('tRedo').disabled=!h||!h.r.length}
+function histCommit(){if(!T)return;const h=dhist(),n=hsnap();if(hsig(n)===hsig(h.last)){h.last=n;return}h.u.push(h.last);if(h.u.length>80)h.u.shift();h.r=[];h.last=n;updUndo()}
+function histRestore(x){if(ieL)closeInline();T.size=x.size.slice();T.bg={...x.bg};T.layers=x.layers.map(l=>({...l}));T.sel=Math.min(x.sel,T.layers.length-1);T.ti=x.ti;T.caption=x.caption;
+ syncSize();syncPanel();syncBg();syncQForm();draw();dhist().last=hsnap();saveT();updUndo()}
+function tUndoFn(){histCommit();const h=dhist();if(!h.u.length)return;h.r.push(h.last);histRestore(h.u.pop())}
+function tRedoFn(){histCommit();const h=dhist();if(!h.r.length)return;h.u.push(h.last);histRestore(h.r.pop())}
+$('tUndo').onclick=tUndoFn;$('tRedo').onclick=tRedoFn;
+try{if(T)dhist()}catch(e){}
+
+addEventListener('keydown',e=>{if($('vThumb').hidden||!(e.ctrlKey||e.metaKey))return;const a=document.activeElement;if(a&&(a.tagName==='TEXTAREA'||a.tagName==='INPUT'&&a.type==='text'||a.isContentEditable))return;
+ const k=e.key.toLowerCase();if(k==='z'&&!e.shiftKey){e.preventDefault();tUndoFn()}else if(k==='y'||(k==='z'&&e.shiftKey)){e.preventDefault();tRedoFn()}});
+
+/* on-screen Urdu keyboard inside the design tools */
+{const box=$('tKb');let sh=false;const MK=['َ','ِ','ُ','ّ','ْ','ً','ٰ','ٔ'];
+ const target=()=>{const a=document.activeElement;return a&&(a.id==='tInline'||a.id==='tText')?a:(ieL?$('tInline'):$('tText'))};
+ const put=fn=>{const ta=target();if(document.activeElement!==ta)ta.focus({preventScroll:true});fn(ta);ta.dispatchEvent(new Event('input'))};
+ const key=c=>{const v=sh&&/[a-z]/.test(c)?c.toUpperCase():c,u=L[v]||v;return `<button type="button" class="k" data-c="${esc(u)}" title="${esc(v)}"><b>${/[ً-ْٰٔ]/.test(u)?'◌'+u:esc(u)}</b><small>${esc(v)}</small></button>`};
+ const build=()=>{box.innerHTML=`<div class="row marks">${MK.map(m=>`<button type="button" class="k" data-c="${m}"><b>◌${m}</b></button>`).join('')}</div>`+
+  ['qwertyuiop','asdfghjkl','zxcvbnm'].map((r,i)=>`<div class="row">${i===2?`<button type="button" class="k w${sh?' on':''}" data-a="shift"><small>Shift</small></button>`:''}${[...r].map(key).join('')}${i===2?'<button type="button" class="k w" data-a="bs"><small>⌫</small></button>':''}</div>`).join('')+
+  `<div class="row"><button type="button" class="k w" data-a="enter"><small>New line</small></button><button type="button" class="k sp2" data-a="space"><small>Space</small></button><button type="button" class="k" data-c="۔"><b>۔</b></button><button type="button" class="k" data-c="،"><b>،</b></button></div><p class="hint">Click a key to add it to the selected text · Shift for ٹ ڈ ڑ ں and more</p>`};
+ build();
+ box.addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault()});
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='shift'){sh=!sh;build();return}
+  put(ta=>{const st=ta.selectionStart,en=ta.selectionEnd;
+   if(a==='bs'){if(st!==en)ta.setRangeText('',st,en,'end');else if(st>0){const pre=ta.value.slice(0,st);const n=[...pre].slice(-1)[0].length;ta.setRangeText('',st-n,st,'end')}}
+   else ta.setRangeText(a==='space'?' ':a==='enter'?'\n':b.dataset.c,st,en,'end')});
+  if(sh&&!a){sh=false;build()}});
+ const setOpen=o=>{box.hidden=!o;$('tKbBtn').setAttribute('aria-expanded',String(o));$('tKbBtn').classList.toggle('on',o);try{localStorage.setItem('kk-tkb',o?'1':'0')}catch(e){}};
+ $('tKbBtn').onclick=()=>setOpen(box.hidden);
+ $('tKbBtn').addEventListener('pointerdown',e=>e.preventDefault());
+ try{if(localStorage.getItem('kk-tkb')==='1')setOpen(true)}catch(e){}}
 
 /* templates */
 function tplState(t){return{size:(t.size||[1280,720]).slice(),caption:t.caption||'',bg:{...defBg,...t.bg},layers:t.layers.map(l=>({...l})),sel:0}}
@@ -2129,7 +2232,73 @@ const SINFO={design:['Design Studio','Make YouTube thumbnails, channel banners, 
 const HOMEIDS=['top','studiosHome','how','faq','about'];let lastPage='';
 function showPage(pg){const home=pg==='home';HOMEIDS.forEach(id=>{const el=$(id);if(el)el.hidden=!home});$('tools').hidden=home||pg==='community';$('community').hidden=pg!=='community';
  document.querySelectorAll('#topnav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.pg===pg));if(pg!==lastPage){window.scrollTo({top:0,behavior:'instant'});lastPage=pg}}
+
+/* first-time tips, once per tool */
+var TOUR_READY=true;const TOUR=(()=>{
+ const T={
+  design:[
+   {el:'tc',h:'Type right on the design',u:'ڈیزائن پر براہِ راست لکھیں',d:'Double-click any text to change its words. You can also edit it in the side panel.'},
+   {el:'tEditing',h:'Options follow your click',u:'جو منتخب کریں، اسی کے آپشن',d:'Click text, a photo or a shape to see its options here. Click an empty spot on the design for background options.'},
+   {el:'qForm',h:'Write your quote here',u:'اپنا شعر یا قول یہاں لکھیں',d:'Type the quote and the poet’s name. Shuffle tries a new look.'},
+   {el:'tpls',h:'Start from a template',u:'ٹیمپلیٹ سے آغاز کریں',d:'Pick any template. Your text and photos carry over.'},
+   {el:'tExport',h:'Download and share',u:'ڈاؤن لوڈ کریں اور شیئر کریں',d:'Save your design as an image, then share it to WhatsApp, Instagram or Facebook.'}],
+  templates:[
+   {el:'tgFilter',h:'Filter by type',u:'قسم کے حساب سے دیکھیں',d:'Show thumbnails, banners, posts or quotes.'},
+   {el:'tgGrid',h:'Click to start designing',u:'کلک کریں اور ڈیزائن شروع کریں',d:'Any template opens in the right tool, ready to edit.'}],
+  docs:[
+   {el:'dUr',h:'Urdu on any keyboard',u:'کسی بھی کی بورڈ پر اردو',d:'With اردو on, your normal keys type Urdu letters. Ctrl+Space switches to English.'},
+   {el:'dStyle',h:'Format your document',u:'دستاویز کی فارمیٹنگ',d:'Choose titles and headings, fonts, sizes and colours from the left panel.'},
+   {el:'deskwrap',h:'See where pages end',u:'صفحہ کہاں ختم ہوتا ہے',d:'Dashed lines and page numbers show each page break, just like the printed file.'},
+   {el:'dExport',h:'Export to Word or PDF',u:'ورڈ یا پی ڈی ایف میں محفوظ کریں',d:'Download as Word, PDF, image, web page or text.'}],
+  keyboard:[
+   {el:'kbText',h:'Type with your keyboard',u:'اپنے کی بورڈ سے لکھیں',d:'Your normal keys type Urdu here. Try s, l, a, m.'},
+   {el:'kbKeys',h:'Or tap the keys',u:'یا بٹن دبائیں',d:'Click a letter to add it. Handy on a phone.'},
+   {el:'kbCopy',h:'Copy and use anywhere',u:'کاپی کریں، کہیں بھی استعمال کریں',d:'Copy the text, or send it to the Urdu editor.'}],
+  roman:[
+   {el:'rIn',h:'Type Roman Urdu',u:'رومن اردو لکھیں',d:'For example: aap kaise hain'},
+   {el:'rOut',h:'Get real Urdu script',u:'اردو رسم الخط حاصل کریں',d:'The Urdu appears as you type. Use the swap button to go the other way.'},
+   {el:'rCopy',h:'Copy the result',u:'نتیجہ کاپی کریں',d:'Copy it, or open it in the Urdu editor.'}],
+  counter:[
+   {el:'wcText',h:'Paste or type text',u:'متن یہاں لکھیں یا پیسٹ کریں',d:'Urdu, English or both.'},
+   {el:'wcStats',h:'Counts update live',u:'گنتی فوراً',d:'Words, characters, sentences and reading time.'}],
+  writer:[
+   {el:'ed',h:'Write in Urdu',u:'اردو میں لکھیں',d:'Type here with Urdu phonetic keys.'},
+   {el:'cards',h:'Choose a calligraphy style',u:'خطاطی کا انداز منتخب کریں',d:'Select some words first to style only them.'},
+   {el:'bImg',h:'Save as an image',u:'تصویر کے طور پر محفوظ کریں',d:'Turn your styled text into a picture to share.'}]};
+ const KEY={thumbnail:'design',banner:'design',post:'design',quote:'design'};
+ const seen=k=>{try{return localStorage.getItem('kk-tip-'+k)==='1'}catch(e){return true}};
+ const mark=k=>{try{localStorage.setItem('kk-tip-'+k,'1')}catch(e){}};
+ const ring=document.createElement('div');ring.id='tipRing';ring.hidden=true;
+ const box=document.createElement('div');box.id='tipBox';box.hidden=true;box.setAttribute('role','dialog');box.setAttribute('aria-live','polite');
+ box.innerHTML='<span class="tip-n" id="tipN"></span><b id="tipH"></b><span class="tip-u" lang="ur" dir="rtl" id="tipU"></span><p id="tipD"></p><div class="tip-b"><button type="button" class="tip-skip" id="tipSkip">Skip tips</button><span></span><button type="button" class="tip-back" id="tipBack">Back</button><button type="button" class="tip-next" id="tipNext">Next</button></div><i class="tip-arrow" id="tipArrow"></i>';
+ document.body.append(ring,box);
+ const help=document.createElement('button');help.id='tipHelp';help.type='button';help.hidden=true;help.title='Show tips for this tool';help.setAttribute('aria-label','Show tips for this tool');help.textContent='?';document.body.append(help);
+ let steps=[],i=0,key=null,tid=0;
+ const vis=el=>el&&el.offsetParent!==null&&el.getClientRects().length;
+ function place(){const st=steps[i];if(!st)return;const el=$(st.el);if(!vis(el)){return}
+  const r=el.getBoundingClientRect(),pad=6;Object.assign(ring.style,{left:(r.left-pad)+'px',top:(r.top-pad)+'px',width:(r.width+pad*2)+'px',height:(r.height+pad*2)+'px'});
+  const bw=Math.min(320,innerWidth-24);box.style.width=bw+'px';const bh=box.offsetHeight;let top,arrow;
+  const big=r.height>innerHeight*.55;
+  if(big){top=Math.min(innerHeight-bh-16,Math.max(16,r.top+24));arrow='none'}
+  else if(r.bottom+bh+20<innerHeight){top=r.bottom+14;arrow='up'}else{top=Math.max(12,r.top-bh-14);arrow='down'}
+  let left=Math.min(innerWidth-bw-12,Math.max(12,r.left+r.width/2-bw/2));if(big)left=Math.min(innerWidth-bw-12,Math.max(12,r.left+24));
+  box.style.left=left+'px';box.style.top=top+'px';const a=$('tipArrow');a.className='tip-arrow '+arrow;a.style.left=Math.min(bw-22,Math.max(14,r.left+r.width/2-left-7))+'px'}
+ function show(){const st=steps[i];$('tipN').textContent=(i+1)+' / '+steps.length;$('tipH').textContent=st.h;$('tipU').textContent=st.u;$('tipD').textContent=st.d;
+  $('tipBack').hidden=i===0;$('tipNext').textContent=i===steps.length-1?'Got it':'Next';ring.hidden=box.hidden=false;
+  const el=$(st.el);const r=el.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-40)el.scrollIntoView({block:r.height>innerHeight*.6?'start':'center',behavior:'smooth'});
+  place();setTimeout(place,350);setTimeout(place,700);$('tipNext').focus({preventScroll:true})}
+ function end(){ring.hidden=box.hidden=true;if(key)mark(key);steps=[]}
+ function start(k,force){key=k;const all=T[k]||[];steps=all.filter(st=>vis($(st.el)));if(!steps.length)return;i=0;show()}
+ $('tipNext').onclick=()=>{if(i<steps.length-1){i++;show()}else end()};
+ $('tipBack').onclick=()=>{if(i>0){i--;show()}};
+ $('tipSkip').onclick=end;
+ addEventListener('keydown',e=>{if(!box.hidden&&e.key==='Escape')end()});
+ addEventListener('resize',()=>{if(!box.hidden)place()});addEventListener('scroll',()=>{if(!box.hidden)place()},{passive:true});
+ help.onclick=()=>{const k=KEY[curKey]||curKey;start(k,true)};
+ return{route(k,isTool){clearTimeout(tid);if(!box.hidden)end();help.hidden=!isTool;if(!isTool)return;const tk=KEY[k]||k;if(!T[tk]||seen(tk))return;tid=setTimeout(()=>{if((KEY[curKey]||curKey)===tk&&!$('tools').hidden)start(tk)},900)}};
+})();
 function route(){const h=location.hash.slice(1);
+ if(window.TOUR_READY)TOUR.route(null,false);
  if(h==='community'){showPage('community');document.title='Community · Khushkhat';CM.open();return}
  if(!h||h==='home'||h==='top'||h==='how'||h==='faq'||h==='about'||h==='studiosHome'){showPage('home');if(h&&h!=='home'&&$(h))setTimeout(()=>$(h).scrollIntoView(),0);return}
  let key=ROUTES[h]?h:STUDIOS[h]?(lastIn[h]||STUDIOS[h][0][0]):curKey;curKey=key;const [st,panel,m]=ROUTES[key];lastIn[st]=key;
@@ -2137,8 +2306,8 @@ function route(){const h=location.hash.slice(1);
  PANELS.forEach(id=>$(id).hidden=id!==panel);
  $('subtools').innerHTML=STUDIOS[st].map(([k,n])=>`<a href="#${k}" class="chip"${k===key?' aria-current="page"':''}><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${TICONS[k]||''}</svg><span>${n}</span></a>`).join('');
  document.querySelectorAll('#vThumb .guide').forEach(g=>g.hidden=g.dataset.g!==m);
- if(m){switchStudio(m);const [a,b2,c2]=INTRO[m];$('sNum').textContent=a;$('sH').textContent=b2;$('sP').textContent=c2;syncQForm();draw()}if(key==='docs')requestAnimationFrame(()=>dFit());if(key==='templates')buildGallery();
- document.title=`${ROUTES[key]?STUDIOS[st].find(x=>x[0]===key)[1]+' · ':''}${t} · Khushkhat`}
+ if(m){switchStudio(m);try{dhist();updUndo()}catch(e){}const [a,b2,c2]=INTRO[m];$('sNum').textContent=a;$('sH').textContent=b2;$('sP').textContent=c2;syncQForm();draw()}if(key==='docs')requestAnimationFrame(()=>dFit());if(key==='templates')buildGallery();
+ document.title=`${ROUTES[key]?STUDIOS[st].find(x=>x[0]===key)[1]+' · ':''}${t} · Khushkhat`;TOUR.route(key,true)}
 /* community: posts + comments (db) and all FAQs */
 const CM=(()=>{
  const FAQG=[['all','All'],['home','General'],['thumb','Thumbnails'],['banner','Banners'],['post','Posts'],['quote','Quotes'],['tpl','Templates'],['docs','Urdu editor'],['kb','Keyboard'],['roman','Roman Urdu'],['count','Word counter'],['writer','Font styler']];
@@ -2273,7 +2442,7 @@ function resizeT(nw,nh){const [ow,oh]=T.size,sx=nw/ow,sy=nh/oh,k=Math.min(sx,sy)
 $('tSize').addEventListener('change',e=>{const z=SIZES.find(q=>q[0]===e.target.value);if(z){resizeT(z[2],z[3]);toast(`Canvas is now ${z[2]}×${z[3]}`)}});
 function switchStudio(m){if(m===mode&&T&&STATES[m]===T)return;if(T)STATES[mode]=T;mode=m;T=STATES[m]||loadState(m);STATES[m]=T;
  const [a,b,c2]=INTRO[m];$('sNum').textContent=a;$('sH').textContent=b;$('sP').textContent=c2;
- syncSize();syncPanel();syncBg();syncQForm();draw();buildTpls()}
+ syncSize();syncPanel();syncBg();syncQForm();draw();buildTpls();dhist();updUndo()}
 window.T_CAPTION=()=>{$('cap').value=T.caption||'';waUpd()};
 const waUpd=()=>{$('waLink').href='https://wa.me/?text='+encodeURIComponent($('cap').value)};
 $('cap').addEventListener('input',()=>{T.caption=$('cap').value;waUpd();saveT()});
